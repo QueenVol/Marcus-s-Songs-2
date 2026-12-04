@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public partial class IrregularLevelEditor : MonoBehaviour
 {
-    public enum EditMode { Place, SetSpawnPoint, SetGoalPoint, Erase, PaintBlockedFace }
+    public enum EditMode { Place, SetSpawnPoint, SetGoalPoint, SetCollectible, Erase, PaintBlockedFace }
     public enum Axis { X, Y, Z }
 
     [System.Serializable]
@@ -36,6 +36,7 @@ public partial class IrregularLevelEditor : MonoBehaviour
         public bool hasGoalPoint;
         public Vector3Int goalPoint;
         public Vector3Int goalFaceNormal = Vector3Int.up;
+        public List<BlockedFaceData> collectibles = new List<BlockedFaceData>();
         public int activeLayerIndex = -1;
     }
 
@@ -67,6 +68,7 @@ public partial class IrregularLevelEditor : MonoBehaviour
     [SerializeField] Color axisColor = new Color(0.12f, 0.64f, 1f);
     [SerializeField] Color spawnPointColor = new Color(1f, 0.8f, 0.12f);
     [SerializeField] Color goalPointColor = new Color(0.95f, 0.3f, 0.85f);
+    [SerializeField] Color collectibleColor = new Color(1f, 0.55f, 0.08f);
     [SerializeField] Color gridColor = new Color(0.4f, 0.52f, 0.65f, 0.25f);
 
     readonly Dictionary<Vector3Int, Transform> cells = new Dictionary<Vector3Int, Transform>();
@@ -74,13 +76,15 @@ public partial class IrregularLevelEditor : MonoBehaviour
     int activeLayerIndex = -1;
     Camera viewCamera;
     Material cubeMaterial, selectedMaterial, axisMaterial, gridMaterial, blockedFaceMaterial;
-    Material spawnPointMaterial, goalPointMaterial;
+    Material spawnPointMaterial, goalPointMaterial, collectibleMaterial;
     LineRenderer axisLine;
     Transform spawnCube;
     Transform spawnMarker;
     Vector3Int spawnFaceNormal = Vector3Int.up;
     Transform goalCube;
     Transform goalMarker;
+    readonly List<BlockedFaceData> collectibles = new List<BlockedFaceData>();
+    readonly List<Transform> collectibleMarkers = new List<Transform>();
     Vector3Int goalFaceNormal = Vector3Int.up;
     EditMode mode = EditMode.Place;
     readonly List<BlockedFaceData> blockedFaces = new List<BlockedFaceData>();
@@ -184,6 +188,7 @@ public partial class IrregularLevelEditor : MonoBehaviour
         gridMaterial = MakeMaterial(gridColor);
         spawnPointMaterial = MakeMaterial(spawnPointColor);
         goalPointMaterial = MakeMaterial(goalPointColor);
+        collectibleMaterial = MakeMaterial(collectibleColor);
         CreateAxisLine();
         RefreshSaveSlots();
         if (loadExampleOnStart)

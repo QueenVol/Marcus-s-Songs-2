@@ -60,6 +60,33 @@ public partial class IrregularLevelRuntime
         if (markerCollider != null) markerCollider.enabled = false;
     }
 
+    void CreateCollectible(Transform cube, Vector3Int face)
+    {
+        var marker = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        marker.name = "Collectible";
+        marker.transform.SetParent(cube, false);
+        marker.transform.localPosition = (Vector3)face * 0.56f;
+        marker.transform.localScale = Vector3.one * 0.22f;
+        marker.GetComponent<Renderer>().sharedMaterial = collectibleMaterial;
+        Collider collider = marker.GetComponent<Collider>();
+        if (collider != null) collider.enabled = false;
+        collectibleMarkers.Add(marker.transform);
+    }
+
+    void CheckCollectibles()
+    {
+        for (int i = collectibleMarkers.Count - 1; i >= 0; i--)
+        {
+            Transform marker = collectibleMarkers[i];
+            if (marker == null) { collectibleMarkers.RemoveAt(i); continue; }
+            if (marker.parent != currentCube) continue;
+            Vector3Int face = SnapToFace(marker.localPosition);
+            if (face != currentFace) continue;
+            Destroy(marker.gameObject);
+            collectibleMarkers.RemoveAt(i);
+        }
+    }
+
     void CreatePlayer()
     {
         var tokenObject = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -74,6 +101,7 @@ public partial class IrregularLevelRuntime
         if (collider != null) Destroy(collider);
         status = "Click an adjacent face to move. Use the arrows beside the active layer to turn it.";
         RefreshReachableHighlights();
+        CheckCollectibles();
         CheckGoalReached();
     }
 

@@ -150,6 +150,8 @@ public partial class IrregularLevelEditor
         foreach (Vector3Int cell in cells.Keys) data.cells.Add(cell);
         foreach (BlockedFaceData face in blockedFaces)
             data.blockedFaces.Add(new BlockedFaceData { cell = face.cell, normal = face.normal });
+        foreach (BlockedFaceData item in collectibles)
+            data.collectibles.Add(new BlockedFaceData { cell = item.cell, normal = item.normal });
         if (spawnCube != null)
         {
             data.hasSpawnPoint = true;
@@ -207,6 +209,7 @@ public partial class IrregularLevelEditor
         foreach (Transform cube in new List<Transform>(cells.Values)) if (cube != null) Destroy(cube.gameObject);
         SetSpawnPoint(null);
         SetGoalPoint(null);
+        ClearCollectibles();
         cells.Clear(); blockedFaces.Clear(); layers.Clear(); activeLayerIndex = -1;
         foreach (Vector3Int cell in data.cells) AddCell(cell);
         foreach (BlockedFaceData face in data.blockedFaces)
@@ -220,6 +223,7 @@ public partial class IrregularLevelEditor
         activeLayerIndex = layers.Count == 0 ? -1 : Mathf.Clamp(data.activeLayerIndex, 0, layers.Count - 1);
         if (data.hasSpawnPoint && cells.ContainsKey(data.spawnPoint)) SetSpawnPoint(data.spawnPoint, data.spawnFaceNormal);
         if (data.hasGoalPoint && cells.ContainsKey(data.goalPoint)) SetGoalPoint(data.goalPoint, data.goalFaceNormal);
+        if (data.collectibles != null) foreach (BlockedFaceData item in data.collectibles) if (item != null) SetCollectible(item.cell, item.normal);
         RefreshCellColors(); UpdateAxisLine();
         if (viewCamera != null) UpdateCamera();
         lastHistoryState = CaptureEditorState();
@@ -236,6 +240,11 @@ public partial class IrregularLevelEditor
                 ? transform.InverseTransformDirection(cube.TransformDirection(face.normal))
                 : face.normal;
             data.blockedFaces.Add(new BlockedFaceData { cell = face.cell, normal = SnapToFace(worldNormal) });
+        }
+        foreach (BlockedFaceData item in collectibles)
+        {
+            Vector3 normal = cells.TryGetValue(item.cell, out Transform cube) ? transform.InverseTransformDirection(cube.TransformDirection(item.normal)) : item.normal;
+            data.collectibles.Add(new BlockedFaceData { cell = item.cell, normal = SnapToFace(normal) });
         }
         if (spawnCube != null)
         {
@@ -274,8 +283,8 @@ public partial class IrregularLevelEditor
         LoadLevelFromPath(path);
         if (status.StartsWith("Loaded irregular level from "))
         {
-            slotNameInput = "Skybridge";
-            status = "Loaded Skybridge from Assets/Levels/Level01_Skybridge.json. Save it as a slot to play it.";
+            slotNameInput = "Blackout Relay";
+            status = "Loaded Blackout Relay. Save it as a slot to play it.";
         }
     }
 
@@ -302,6 +311,7 @@ public partial class IrregularLevelEditor
         foreach (Transform cube in new List<Transform>(cells.Values)) Destroy(cube.gameObject);
         SetSpawnPoint(null);
         SetGoalPoint(null);
+        ClearCollectibles();
         cells.Clear();
         blockedFaces.Clear();
         layers.Clear(); activeLayerIndex = -1;
@@ -352,6 +362,7 @@ public partial class IrregularLevelEditor
         }
         if (data.hasSpawnPoint && cells.ContainsKey(data.spawnPoint) && !HasBlockedFace(data.spawnPoint, SnapToFace(data.spawnFaceNormal))) SetSpawnPoint(data.spawnPoint, data.spawnFaceNormal);
         if (data.hasGoalPoint && cells.ContainsKey(data.goalPoint) && !HasBlockedFace(data.goalPoint, SnapToFace(data.goalFaceNormal))) SetGoalPoint(data.goalPoint, data.goalFaceNormal);
+        if (data.collectibles != null) foreach (BlockedFaceData item in data.collectibles) if (item != null && cells.ContainsKey(item.cell)) SetCollectible(item.cell, item.normal);
         RefreshCellColors();
         UpdateAxisLine();
         status = $"Loaded irregular level from {Path.GetFileName(path)}.";

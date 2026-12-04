@@ -75,6 +75,10 @@ public partial class IrregularLevelRuntime
             }
             else CreateGoalMarker();
         }
+        if (data.collectibles != null)
+            foreach (BlockedFaceData item in data.collectibles)
+                if (item != null && cells.TryGetValue(item.cell, out Transform collectibleCube) && !HasBlockedFace(item.cell, SnapToFace(item.normal)) && IsOpenFace(collectibleCube, SnapToFace(item.normal)))
+                    CreateCollectible(collectibleCube, SnapToFace(item.normal));
         if (data.layers != null && data.layers.Count > 0)
         {
             foreach (LayerData saved in data.layers)

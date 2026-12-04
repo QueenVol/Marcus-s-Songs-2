@@ -33,6 +33,7 @@ public partial class IrregularLevelRuntime : MonoBehaviour
         public bool hasGoalPoint;
         public Vector3Int goalPoint;
         public Vector3Int goalFaceNormal = Vector3Int.up;
+        public List<BlockedFaceData> collectibles = new List<BlockedFaceData>();
     }
 
     [Serializable]
@@ -76,6 +77,7 @@ public partial class IrregularLevelRuntime : MonoBehaviour
     readonly List<BlockedFaceData> blockedFaces = new List<BlockedFaceData>();
     readonly List<RuntimeLayer> layers = new List<RuntimeLayer>();
     readonly List<GameObject> reachableHighlights = new List<GameObject>();
+    readonly List<Transform> collectibleMarkers = new List<Transform>();
     Camera viewCamera;
     Transform worldRoot, playerToken, currentCube, goalCube, goalMarker;
     Vector3Int currentFace = Vector3Int.up;
@@ -86,6 +88,7 @@ public partial class IrregularLevelRuntime : MonoBehaviour
     float orbitYaw = 45f, orbitPitch = 30f, orbitDistance = 12f;
     Vector3 cameraCenter;
     Material cubeMaterial, playerMaterial, axisMaterial, outlineMaterial, blockedFaceMaterial, goalPointMaterial;
+    Material collectibleMaterial;
     Mesh outlineMesh;
     LineRenderer axisLine;
     readonly List<LineRenderer> layerOutlineEdges = new List<LineRenderer>();
@@ -137,6 +140,7 @@ public partial class IrregularLevelRuntime : MonoBehaviour
         cubeMaterial = MakeMaterial(new Color(0.72f, 0.77f, 0.83f));
         blockedFaceMaterial = MakeMaterial(blockedFaceColor);
         goalPointMaterial = MakeMaterial(goalPointColor);
+        collectibleMaterial = MakeMaterial(new Color(1f, 0.55f, 0.08f));
         playerMaterial = MakeMaterial(playerColor);
         axisMaterial = MakeMaterial(axisColor);
         outlineMaterial = MakeMaterial(outlineColor);

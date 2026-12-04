@@ -29,12 +29,15 @@ public partial class IrregularLevelEditor
         GUILayout.EndHorizontal();
         GUILayout.BeginHorizontal();
         if (GUILayout.Toggle(mode == EditMode.SetGoalPoint, "Set goal", GUI.skin.button)) mode = EditMode.SetGoalPoint;
+        if (GUILayout.Toggle(mode == EditMode.SetCollectible, "Collectible", GUI.skin.button)) mode = EditMode.SetCollectible;
         if (GUILayout.Toggle(mode == EditMode.Erase, "Erase", GUI.skin.button)) mode = EditMode.Erase;
         GUILayout.EndHorizontal();
         string modeHint = mode == EditMode.SetSpawnPoint
             ? "Click a walkable cube face to set the player start."
             : mode == EditMode.SetGoalPoint
                 ? "Click a walkable cube face to set the level goal. The goal moves with its cube when a layer turns."
+            : mode == EditMode.SetCollectible
+                ? "Click a walkable cube face to place a collectible. The player removes it on contact."
             : mode == EditMode.PaintBlockedFace
                 ? "Click one cube face to paint or erase a black, non-walkable face. Other faces stay usable."
                 : "Click a cube to use the selected mode.";
@@ -160,7 +163,7 @@ public partial class IrregularLevelEditor
             }
         }
         GUILayout.EndHorizontal();
-        if (GUILayout.Button("Load bundled Skybridge JSON")) LoadBundledLevel();
+        if (GUILayout.Button("Load Blackout Relay level")) LoadBundledLevel();
         GUILayout.Label("Saved slots");
         RefreshSaveSlots();
         if (saveSlots.Count == 0) GUILayout.Label("No saved slots yet.", hintStyle);

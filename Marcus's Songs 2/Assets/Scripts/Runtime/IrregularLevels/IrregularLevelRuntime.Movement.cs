@@ -210,11 +210,16 @@ public partial class IrregularLevelRuntime
             yield return null;
         }
         playerToken.SetParent(targetCube, false);
+        // SetParent(..., false) keeps the transform's current local scale. The
+        // player was temporarily under worldRoot, so that scale already includes
+        // the previous cube's scale. Restore its intended local scale each move.
+        playerToken.localScale = new Vector3(0.46f, 0.025f, 0.46f);
         playerToken.localPosition = (Vector3)targetFace * playerHeight;
         playerToken.localRotation = Quaternion.FromToRotation(Vector3.up, targetFace);
         currentCube = targetCube;
         currentFace = targetFace;
         moving = false;
+        CheckCollectibles();
         CheckGoalReached();
         RefreshReachableHighlights();
         UpdateLayerOutline();

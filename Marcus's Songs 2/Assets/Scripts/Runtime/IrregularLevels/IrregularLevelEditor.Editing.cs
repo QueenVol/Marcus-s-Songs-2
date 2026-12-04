@@ -14,6 +14,7 @@ public partial class IrregularLevelEditor
             if (cube != null) Destroy(cube.gameObject);
         SetSpawnPoint(null);
         SetGoalPoint(null);
+        ClearCollectibles();
         cells.Clear();
         blockedFaces.Clear();
         layers.Clear();
@@ -78,6 +79,8 @@ public partial class IrregularLevelEditor
         blockedFaces.RemoveAll(face => face.cell == cell);
         if (spawnCube == cube) SetSpawnPoint(null);
         if (goalCube == cube) SetGoalPoint(null);
+        collectibles.RemoveAll(item => item.cell == cell);
+        RefreshCollectibleMarkers();
         Destroy(cube.gameObject);
         if (viewCamera != null) UpdateCamera();
     }
@@ -162,6 +165,41 @@ public partial class IrregularLevelEditor
         Collider markerCollider = marker.GetComponent<Collider>();
         if (markerCollider != null) markerCollider.enabled = false;
         goalMarker = marker.transform;
+    }
+
+    void SetCollectible(Vector3Int cell, Vector3Int faceNormal)
+    {
+        faceNormal = SnapToFace(faceNormal);
+        if (!cells.TryGetValue(cell, out Transform cube) || HasBlockedFace(cell, faceNormal) || !IsOpenFace(cube, faceNormal)) return;
+        if (collectibles.Exists(item => item.cell == cell && item.normal == faceNormal)) return;
+        collectibles.Add(new BlockedFaceData { cell = cell, normal = faceNormal });
+        RefreshCollectibleMarkers();
+    }
+
+    void ClearCollectibles()
+    {
+        collectibles.Clear();
+        foreach (Transform marker in collectibleMarkers) if (marker != null) Destroy(marker.gameObject);
+        collectibleMarkers.Clear();
+    }
+
+    void RefreshCollectibleMarkers()
+    {
+        foreach (Transform marker in collectibleMarkers) if (marker != null) Destroy(marker.gameObject);
+        collectibleMarkers.Clear();
+        foreach (BlockedFaceData item in collectibles)
+        {
+            if (!cells.TryGetValue(item.cell, out Transform cube)) continue;
+            var marker = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            marker.name = "Collectible Marker";
+            marker.transform.SetParent(cube, false);
+            marker.transform.localPosition = (Vector3)item.normal * 0.56f;
+            marker.transform.localScale = Vector3.one * 0.22f;
+            marker.GetComponent<Renderer>().sharedMaterial = collectibleMaterial;
+            Collider collider = marker.GetComponent<Collider>();
+            if (collider != null) Destroy(collider);
+            collectibleMarkers.Add(marker.transform);
+        }
     }
 
     bool IsOpenFace(Transform cube, Vector3Int normal)

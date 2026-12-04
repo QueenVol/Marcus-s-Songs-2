@@ -82,6 +82,13 @@ public partial class IrregularLevelEditor
             SetGoalPoint(cell, faceNormal);
             status = $"Player goal set to {cell}, face {faceNormal}.";
         }
+        else if (mode == EditMode.SetCollectible)
+        {
+            Vector3Int faceNormal = SnapToFace(cube.InverseTransformDirection(hit.normal));
+            if (HasBlockedFace(cell, faceNormal) || !IsOpenFace(cube, faceNormal)) { status = "Choose an exposed, walkable face for the collectible."; return; }
+            SetCollectible(cell, faceNormal);
+            status = $"Collectible placed at {cell}, face {faceNormal}.";
+        }
         else if (mode == EditMode.Erase)
             RemoveCell(cell);
         else if (mode == EditMode.PaintBlockedFace)
