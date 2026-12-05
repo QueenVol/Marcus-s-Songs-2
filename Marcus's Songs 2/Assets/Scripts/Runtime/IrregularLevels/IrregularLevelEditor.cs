@@ -180,6 +180,8 @@ public partial class IrregularLevelEditor : MonoBehaviour
             cameraObject.tag = "MainCamera";
             viewCamera = cameraObject.AddComponent<Camera>();
         }
+        if (viewCamera.GetComponent<MagicalShatteredBackground>() == null)
+            viewCamera.gameObject.AddComponent<MagicalShatteredBackground>();
 
         cubeMaterial = MakeMaterial(cubeColor);
         blockedFaceMaterial = MakeMaterial(blockedFaceColor);

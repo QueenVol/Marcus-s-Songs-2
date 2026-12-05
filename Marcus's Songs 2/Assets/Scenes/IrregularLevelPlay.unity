@@ -248,7 +248,7 @@ MonoBehaviour:
   playerColor: {r: 0.15, g: 0.9, b: 1, a: 1}
   playerHeight: 0.54
   moveDuration: 0.24
-  backgroundColor: {r: 0.055, g: 0.075, b: 0.12, a: 1}
+  backgroundColor: {r: 0.20, g: 0.025, b: 0.045, a: 1}
   axisColor: {r: 0.12, g: 0.64, b: 1, a: 1}
   turnDuration: 0.45
 --- !u!4 &845530709

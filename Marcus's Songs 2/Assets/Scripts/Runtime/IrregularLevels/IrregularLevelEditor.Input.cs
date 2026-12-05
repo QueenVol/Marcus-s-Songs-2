@@ -121,7 +121,7 @@ public partial class IrregularLevelEditor
         viewCamera.transform.rotation = rotation;
         viewCamera.fieldOfView = 45f;
         viewCamera.clearFlags = CameraClearFlags.SolidColor;
-        viewCamera.backgroundColor = new Color(0.055f, 0.075f, 0.11f);
+        viewCamera.backgroundColor = new Color(0.20f, 0.025f, 0.045f);
     }
 
     void OnDrawGizmos()

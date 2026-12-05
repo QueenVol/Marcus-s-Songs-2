@@ -323,7 +323,7 @@ MonoBehaviour:
   cameraFieldOfView: 42
   startingOrbit: {x: -24, y: 32}
   dragSensitivity: 0.45
-  backgroundColor: {r: 0.055, g: 0.075, b: 0.12, a: 1}
+  backgroundColor: {r: 0.20, g: 0.025, b: 0.045, a: 1}
   showMoveButtons: 1
   showShuffleButton: 1
   shuffleMoveCount: 18

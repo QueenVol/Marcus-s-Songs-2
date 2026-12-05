@@ -25,7 +25,7 @@ public class RubiksCubeController : MonoBehaviour
     [SerializeField, Range(20, 80)] float cameraFieldOfView = 42;
     [SerializeField] Vector2 startingOrbit = new Vector2(-24f, 32f);
     [SerializeField, Min(0)] float dragSensitivity = .45f;
-    [SerializeField] Color backgroundColor = new Color(.055f,.075f,.12f);
+    [SerializeField] Color backgroundColor = new Color(.20f, .025f, .045f);
     [Header("Controls")]
     [SerializeField] bool showMoveButtons = true;
     [SerializeField] bool showShuffleButton = true;
@@ -59,6 +59,8 @@ public class RubiksCubeController : MonoBehaviour
         cam.fieldOfView = cameraFieldOfView;
         cam.backgroundColor = backgroundColor;
         cam.clearFlags = CameraClearFlags.SolidColor;
+        if (cam.GetComponent<MagicalShatteredBackground>() == null)
+            cam.gameObject.AddComponent<MagicalShatteredBackground>();
 
         var light = keyLight != null ? keyLight : FindObjectOfType<Light>();
         if (!light)

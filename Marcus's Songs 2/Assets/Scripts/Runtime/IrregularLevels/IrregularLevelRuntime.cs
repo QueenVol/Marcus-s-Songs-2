@@ -67,7 +67,7 @@ public partial class IrregularLevelRuntime : MonoBehaviour
     [SerializeField, Min(0.001f)] float outlineThickness = 0.04f;
     [SerializeField, Min(0f)] float outlineSurfaceOffset = 0.002f;
     [Header("View")]
-    [SerializeField] Color backgroundColor = new Color(0.055f, 0.075f, 0.12f);
+    [SerializeField] Color backgroundColor = new Color(0.20f, 0.025f, 0.045f);
     [SerializeField] Color axisColor = new Color(0.12f, 0.64f, 1f);
     [SerializeField] float turnDuration = 0.4f;
     [SerializeField, Min(0.01f)] float viewTurnDuration = 0.28f;
@@ -137,6 +137,8 @@ public partial class IrregularLevelRuntime : MonoBehaviour
         viewCamera.clearFlags = CameraClearFlags.SolidColor;
         viewCamera.backgroundColor = backgroundColor;
         viewCamera.farClipPlane = 500f;
+        if (viewCamera.GetComponent<MagicalShatteredBackground>() == null)
+            viewCamera.gameObject.AddComponent<MagicalShatteredBackground>();
         cubeMaterial = MakeMaterial(new Color(0.72f, 0.77f, 0.83f));
         blockedFaceMaterial = MakeMaterial(blockedFaceColor);
         goalPointMaterial = MakeMaterial(goalPointColor);
